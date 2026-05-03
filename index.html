@@ -1,0 +1,1586 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Tavola - Authentic Italian Cuisine</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="shortcut icon" href="./assets/flavor-colorlib.pages.dev/10043.svg" type="image/x-icon">
+
+
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        .main {
+            height: 100vh;
+            width: 100%;
+            background-color: black;
+        }
+
+        .navbar {
+            height: 10vh;
+            width: 100%;
+            background-color: white;
+            display: flex;
+            position: sticky;
+        }
+
+        .navbar1 {
+            height: 100%;
+            width: 20%;
+            /* background-color: bisque; */
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+        }
+
+        .navbar2 {
+            height: 100%;
+            width: 60%;
+            /* background-color:blue; */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .navbar2 ul li {
+            display: inline-block;
+            padding: 20px;
+        }
+
+        .navbar2 ul li a {
+            text-decoration: none;
+            color: rgb(85, 84, 84);
+            font-family: Arial, Helvetica, sans-serif;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .navbar3 {
+            height: 100%;
+            width: 20%;
+            /* background-color: brown; */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .navbar3 button {
+            width: 150px;
+            padding: 10px;
+            border-style: none;
+            border-radius: 8px;
+            text-align: center;
+            background-color: red;
+            color: white;
+            font-family: Arial, Helvetica, sans-serif;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .container {
+            height: 90vh;
+            width: 100%;
+            background-color: bisque;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container1 {
+            height: 100%;
+            width: 100%;
+            /* display: flex; */
+        }
+
+        .transparent {
+            height: 100%;
+            width: 100vw;
+            position: relative;
+        }
+
+        .transparent img {
+            height: 100%;
+            width: 100vw;
+            display: block;
+        }
+
+        .box {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+
+        .text p {
+
+            color: rgb(245, 112, 112);
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 14px;
+            word-spacing: 5px;
+            letter-spacing: 2px;
+            line-height: 30px;
+        }
+
+        .text h1 {
+            color: white;
+            font-size: 70px;
+            word-spacing: 3px;
+            font-weight: 800;
+            font-family: 'Times New Roman', Times, serif;
+        }
+
+        .text h3 {
+
+            color: white;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 18px;
+            font-weight: 500;
+            line-height: 30px;
+        }
+
+        .text .button1 {
+            padding: 20px 25px;
+            width: 170px;
+            background-color: red;
+            color: white;
+            border-style: none;
+            border-radius: 10px;
+            font-weight: 600;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .text .button2 {
+            padding: 20px 25px;
+            width: 170px;
+            background-color: rgba(35, 34, 34, 0.7);
+            color: white;
+            border-style: solid;
+            border-width: 2px;
+            border-color: grey;
+            border-radius: 10px;
+            font-weight: 600;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 14px;
+            text-align: center;
+            margin-left: 15px;
+        }
+
+        .content {
+            height: 100vh;
+            width: 100%;
+            background-color: #FFFFFF;
+            display: flex;
+            align-items: center;
+        }
+
+
+        .contentbox {
+            height: 100%;
+            width: 50%;
+            /* background-color: bisque; */
+            display: flex;
+            align-items: center;
+            padding-left: 50px;
+        }
+
+        @media screen And (max-width: 768px) {
+            .contentbox,.right{
+                width: 100%;
+                padding-left:0px !important;
+                height: auto;
+            }
+            .content{
+                flex-direction: column;
+                height: auto;
+            }
+
+            .menu{
+                flex-direction: column;
+                height: auto !important;
+            }
+            .menucard{
+                flex-direction: column;
+                height: auto !important;
+            }
+            .menutext{
+                height: auto !important;
+            }
+
+            .cardtext{
+                height: auto;
+            }
+
+            .card1,.card2,.card3,.card4{
+                width: 100% !important;
+            }
+
+
+        }
+
+        
+
+        /* LEFT IMAGE PART */
+        .left {
+            position: relative;
+            width: 90%;
+        }
+
+        .left .bg-box {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: #f2c9c9;
+            border-radius: 20px;
+            top: 25px;
+            left: 20px;
+            z-index: 1;
+        }
+
+        .left img {
+            width: 100%;
+            height: 100%;
+            border-radius: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* RIGHT CONTENT */
+        .right {
+            width: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-left: 40px;
+
+        }
+
+        .textbox .tag {
+            color: #e63946;
+            letter-spacing: 2px;
+            font-weight: 500;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .textbox h1 {
+            font-family: Arial, Helvetica, sans-serif;
+            font-weight: 700;
+            font-size: 48px;
+            color: black;
+            text-align: justify;
+        }
+
+        .textbox .desc1 {
+            font-family: Arial, Helvetica, sans-serif;
+            color: gray;
+            font-weight: 400;
+            font-size: 18px;
+            text-align: justify;
+            line-height: 1.6;
+        }
+
+        .textbox .desc2 {
+            font-family: Arial, Helvetica, sans-serif;
+            color: gray;
+            font-weight: 400;
+            font-size: 16px;
+            text-align: justify;
+            line-height: 1.6;
+        }
+
+        .textbox .line {
+            height: 1px;
+            background-color: rgb(92, 91, 91);
+            margin-top: 20px;
+            margin-right: 20px;
+            margin-bottom: 40px;
+        }
+
+        /* STATS */
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            gap: 10px;
+
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat h2 {
+            color: #e63946;
+            font-size: 28px;
+        }
+
+        .stat p {
+            color: #555;
+        }
+
+        .menu {
+            height: 100vh;
+            width: 100%;
+            /* background-color: aquamarine; */
+            background-color: #FFFFFF;
+            /* display: flex; */
+        }
+
+        .menutext {
+            height: 35vh;
+            width: 100%;
+            /* background-color: burlywood; */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            line-height: 1.8;
+            font-family: Arial, Helvetica, sans-serif
+        }
+
+        .menutext .heading {
+            font-size: 14px;
+            font-weight: 400;
+            color: #e63946;
+            letter-spacing: 1px;
+            text-align: center;
+        }
+
+        .menutext h1 {
+            font-size: 48px;
+            font-weight: 700;
+            color: black;
+            /* letter-spacing: 1px; */
+            text-align: center;
+        }
+
+        .menutext .desc {
+            color: #555;
+            font-size: 18px;
+            font-weight: 500px;
+            text-align: center;
+        }
+
+        .menucard {
+            height: 65vh;
+            width: 100%;
+            /* background-color: chartreuse; */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            padding: 10px 40px;
+        }
+
+        .card1,
+        .card2,
+        .card3,
+        .card4 {
+            height: 100%;
+            width: 25%;
+            background-color: #FFFFFF;
+            border-radius: 20px;
+            box-shadow: 5px 5px 20px 5px rgb(162, 162, 162);
+
+        }
+
+        /* .card2 {
+            background-color: red;
+        }
+
+        .card3 {
+            background-color: orange;
+        }
+
+        .card4 {
+            background-color: cornflowerblue;
+        } */
+
+        .cardimg {
+            height: 70%;
+            width: 100%;
+            /* background-color: darkmagenta; */
+            border-radius: 20px 20px 0px 0px;
+
+        }
+
+        .cardtext {
+            height: 30%;
+            width: 100%;
+            /* background-color: cyan; */
+        }
+
+        .cardimg img {
+            width: 100%;
+            height: 100%;
+            border-radius: 20px 20px 0px 0px;
+        }
+
+        .cardtext .cardtext_1 {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 16px;
+            font-weight: 500;
+            line-height: 1.2;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px;
+            padding-bottom: 15px;
+        }
+
+
+        .cardtext_1 .item {
+            color: black;
+        }
+
+        .cardtext_1 .pricetag {
+            color: #e63946;
+        }
+
+        .cardtext p {
+            color: #555;
+            padding-left: 30px;
+            text-align: justify;
+        }
+
+        @media screen And (max-width:768px) {
+
+             .reviews{
+                flex-direction: column;
+                height: auto !important;
+            }
+
+            .reviewbox{
+                width: 100% !important;
+                height: auto !important;
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .reviewbox1 , .reviewbox2, .reviewbox3{
+                height: auto !important;
+                width: 100% !important;
+            }
+
+            .reservation{
+                height: auto !important;
+                width: 100% !important;
+                flex-direction: column;
+                margin-top: 100px !important;
+            }
+            
+
+            .reservetext , .reserveform{
+                height: auto !important;
+                width: 100% !important;
+            }
+
+            .glimpse{
+                width: 100% !important;
+                flex-direction: column !important;
+            }
+
+            .glimpse2{
+                width: 100% !important;
+                flex-direction: column !important;
+            }
+
+            .glimpsebox{
+                width: 100% !important;
+                flex-direction: column !important;
+            }
+
+            .footer{
+                height: auto !important;
+                width: 100%;
+                flex-direction: column;
+            }
+
+            .footerbox_up{
+                flex-direction: column;
+            }
+
+        }
+
+        .reviews {
+            height: 100vh;
+            width: 100%;
+            /* background-color: #f2c9c9; */
+            /* background-color: #FFFFFF; */
+        }
+
+        .reviews .reviewtext {
+            height: 40vh;
+            width: 100%;
+            /* background-color: aqua; */
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.8;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding-top: 100px;
+
+        }
+
+        .reviewtext p {
+            color: #e63946;
+            letter-spacing: 1px;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        .reviewtext h1 {
+            font-size: 48px;
+            font-weight: 700;
+            color: black;
+            text-align: center;
+        }
+
+        .reviews .reviewbox {
+            height: 60vh;
+            width: 100%;
+            /* background-color: bisque; */
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+        }
+
+        .reviewbox1,
+        .reviewbox2,
+        .reviewbox3 {
+            height: 60%;
+            width: 30%;
+            background-color: #F9FAFB;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            padding-top: 30px;
+            padding-left: 30px;
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.6;
+            box-shadow: 5px 5px 10px  gray;
+        }
+
+        .stars {
+            color: #f59e0b;
+            margin-bottom: 15px;
+        }
+
+
+        .quote {
+            top: 20px;
+            right: 20px;
+            font-size: 40px;
+            color: #f3cfcf;
+        }
+
+
+        .review {
+            font-size: 15px;
+            line-height: 1.6;
+            color: #374151;
+            margin-bottom: 20px;
+            margin-top: 15px;
+        }
+
+
+        .user {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: #f3cfcf;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #b91c1c;
+        }
+
+        .user-info h4 {
+            margin: 0;
+            font-size: 15px;
+            color: #111827;
+        }
+
+        .user-info p {
+            margin: 2px 0 0;
+            font-size: 13px;
+            color: #6b7280;
+        }
+
+
+
+        .reservation {
+            height: 100vh;
+            width: 100%;
+            background-color: #121827;
+            display: flex;
+        }
+
+        .reservetext {
+            height: 100%;
+            width: 50%;
+            /* background-color: navy; */
+            padding-left: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            line-height: 1.6;
+        }
+
+        .reservetext .book {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 14px;
+            font-weight: 400;
+            line-height: 1.6;
+            letter-spacing: 2px;
+            color: #e63946;
+        }
+
+        .reservetext h1 {
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 52px;
+            font-weight: 700;
+            line-height: 1.6;
+            color: white;
+        }
+
+        .reservetext .bookdesc {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 18px;
+            font-weight: 400;
+            color: #FFFFFF;
+            margin-top: 10px;
+        }
+
+        .reservetext .call {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            color: rgb(111, 110, 110);
+            margin-top: 40px;
+            line-height: 4;
+        }
+
+        .reservetext i {
+            color: red;
+            display: flex;
+            flex-direction: row;
+            gap: 15px;
+        }
+
+        .reservetext i .contact {
+            letter-spacing: 2px;
+            color: white;
+        }
+
+        .contact:hover {
+            transform: scale(1.1);
+        }
+
+        .reserveform {
+            height: 100%;
+            width: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 30px;
+        }
+
+        .formbox {
+            height: 90%;
+            width: 100%;
+            background-color: #FFFFFF;
+            border-radius: 20px;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: flex-start;
+        }
+
+        .formbox1 {
+            height: 55%;
+            width: 100%;
+            /* background-color: crimson; */
+            display: flex;
+        }
+
+        .formbox2 {
+            height: 45%;
+            width: 100%;
+            /* background-color: darkmagenta; */
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+            padding: 20px;
+        }
+
+        .formbox1 .group1,
+        .group2 {
+            height: 100%;
+            width: 50%;
+            /* background-color: darkseagreen; */
+            padding: 20px;
+        }
+
+        .form-group {
+            font-family: Arial, Helvetica, sans-serif;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-size: 14px;
+            margin-bottom: 6px;
+            color: #333;
+        }
+
+        .form-group input {
+            padding: 15px;
+            border-radius: 8px;
+            border: solid rgb(152, 151, 151) 1.5px;
+        }
+
+        .formbox2 textarea {
+            padding: 15px;
+            padding-bottom: 50px;
+            border-radius: 10px;
+        }
+
+        .formbox2 .btn {
+            background-color: red;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 10px;
+            border: none;
+            box-shadow: 5px 5px 15px 5px #868585;
+            padding: 15px;
+        }
+
+        .formbox2 .note {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 14px;
+            color: #777777;
+            font-weight: 100;
+            line-height: 4;
+        }
+
+        .glimpse {
+            height: 100vh;
+            width: 100%;
+            background-color: #F9FAFB;
+        }
+
+        .glimpse1 {
+            height: 30%;
+            width: 100%;
+            /* background-color: aqua; */
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding-top: 50px;
+        }
+
+        .glimpse1 p {
+            color: #e63946;
+            letter-spacing: 2px;
+            font-size: 14px;
+            font-weight: 400;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .glimpse1 h1 {
+            color: black;
+            font-size: 52px;
+            font-weight: 700;
+            font-family: 'Times New Roman', Times, serif;
+        }
+
+        .glimpse2 {
+            height: 70%;
+            width: 100%;
+            /* background-color: cadetblue; */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            padding: 20px 35px;
+        }
+
+        .glimpse2 .glimpsebox {
+            height: 80%;
+            width: 25%;
+            /* background-color: burlywood; */
+            overflow: hidden;
+            border-radius: 10px;
+        }
+
+        .glimpsebox img {
+            height: 100%;
+            width: 100%;
+        }
+
+        .glimpsebox img:hover {
+            transform: scale(1.1);
+        }
+
+        .footer {
+            height: 80vh;
+            width: 100%;
+            background-color: #121827;
+        }
+
+        .footerbox_up {
+            height: 80%;
+            width: 100%;
+            display: flex;
+        }
+
+        .footer .footerbox1 {
+            height: 100%;
+            width: 25%;
+            /* background-color: aliceblue; */
+            padding-left: 40px;
+            line-height: 1.6;
+        }
+
+        .footerimg {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+
+        .footerimg img {
+            width: 200px;
+            height: 200px;
+        }
+
+        .foottext {
+            margin-bottom: 25px;
+            color: #94a3b8;
+            font-size: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .foot_info {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .foottext_1 {
+            display: flex;
+            /* flex-direction: column; */
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 15px;
+        }
+
+        .foottext_1 i {
+            color: #ff4d4d;
+            margin-top: 3px;
+        }
+
+
+        .socialicon {
+            display: flex;
+            gap: 20px;
+        }
+
+        .socialicon a {
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 10px;
+            color: #cbd5e1;
+            text-decoration: none;
+
+        }
+
+        .socialicon a:hover {
+            background: #ff4d4d;
+            color: #fff;
+        }
+
+
+
+        .footerbox2,
+        .footerbox3,
+        .footerbox4 {
+            height: 100%;
+            width: 16.66%;
+            /* background-color: rgb(21, 229, 76); */
+        }
+
+        /* 
+        .footerbox3 {
+            background-color: chocolate;
+        } */
+
+        .footerbox2 {
+            display: flex;
+            flex-direction: column;
+            /* align-items: center; */
+            padding: 80px;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .footerbox2 h5 {
+            color: white;
+            font-size: 14px;
+            margin-bottom: 30px;
+            margin-top: 20px;
+        }
+
+        .footerbox2 ul {
+            font-size: 14px;
+            color: #777777;
+            line-height: 3;
+        }
+
+        .footerbox2 ul li {
+            list-style: none;
+            line-height: 2;
+            font-family: Arial, Helvetica, sans-serif;
+            font-weight: 400;
+        }
+
+
+
+        .footerbox3 {
+            display: flex;
+            flex-direction: column;
+            /* align-items: center; */
+            padding: 80px;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .footerbox3 h5 {
+            color: white;
+            font-size: 14px;
+            margin-bottom: 30px;
+            margin-top: 20px;
+        }
+
+        .footerbox3 ul {
+            font-size: 14px;
+            color: #777777;
+            line-height: 3;
+        }
+
+        .footerbox3 ul li {
+            list-style: none;
+            line-height: 2;
+            font-family: Arial, Helvetica, sans-serif;
+            font-weight: 400;
+        }
+
+        .timing-card {
+            width: 280px;
+            color: #ffffff;
+            text-align: right;
+            margin-top: 100px;
+            margin-right: 20px;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .status {
+            color: #ff4d4d;
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        .time-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            font-size: 16px;
+            color: #e5e7eb;
+        }
+
+        .time-item {
+            letter-spacing: 0.5px;
+        }
+
+
+
+        .footer .newsletter {
+            height: 100%;
+            width: 25%;
+            /* background-color: rgb(29, 142, 240); */
+            padding-top: 100px;
+            padding-left: 20px;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .newsletter h3 {
+            color: #ffffff;
+            font-size: 16px;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            margin-left: 20px;
+        }
+
+        .newsletter h4 {
+            font-weight: normal;
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            margin-left: 20px;
+            color: #94a3b8;
+        }
+
+
+        .newsletter form {
+            display: flex;
+            justify-content: flex-start;
+            gap: 10px;
+        }
+
+
+        .newsletter input {
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.05);
+            color: #ffffff;
+
+        }
+
+
+        .newsletter button {
+            background: #e60000;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 10px;
+        }
+
+        .newsletter button:hover {
+            background: #cc0000;
+        }
+
+
+
+        .footerbox_down {
+            height: 20%;
+            width: 100%;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footerbox_down .footerleft {
+            color: #777777;
+            font-family: Arial, Helvetica, sans-serif;
+            font-weight: 400;
+            font-size: 14px;
+            letter-spacing: 1px;
+        }
+
+        .footerbox_down .footerright {
+            display: flex;
+            flex-direction: row;
+            gap: 30px;
+        }
+
+        .footerbox_down .footerright a {
+            color: #777777;
+            font-family: Arial, Helvetica, sans-serif;
+            font-weight: 400;
+            font-size: 14px;
+            letter-spacing: 1px;
+            text-decoration: none;
+        }
+
+       
+    </style>
+</head>
+
+<body>
+
+    <main>
+        <!-- navbar starts  -->
+        <nav class="navbar">
+            <div class="navbar1">
+                <img src="./assets/flavor-colorlib.pages.dev/10001.svg" alt="" height="50%" width="70%">
+            </div>
+            <div class="navbar2">
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#Menu">Menu</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#gallery">Gallery </a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="navbar3">
+                <button>Reserve a Table</button>
+            </div>
+        </nav>
+        <!-- navbar ends  -->
+
+        <!-- *************************************************************** -->
+
+        <!-- section starts  -->
+
+        <section class="container" id="home">
+            <div class="container1">
+                <div class="transparent">
+                    <img src="./assets/flavor-colorlib.pages.dev/10002.jpeg" alt="">
+                    <div class="box">
+                        <div class="text">
+                            <p>WELCOME TO LA TAVOLA</p>
+                            <h1>Authentic Italian Cuisine</h1>
+                            <br>
+                            <h3>Experience the finest Italian traditions, crafted with love and served <br>with passion
+                                since
+                                1985.</h3>
+                            <br><br><br>
+                            <button class="button1">Reserve a Table</button>
+                            <button class="button2">View Our Menu</button>
+                            <br><br>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+        <!-- section ends  -->
+
+        <!-- content starts  -->
+        <section class="content" id="about">
+            <div class="contentbox">
+                <!-- LEFT IMAGE -->
+                <div class="left">
+                    <div class="bg-box"></div>
+                    <img src="./assets/flavor-colorlib.pages.dev/10008.jpeg" alt="restaurant">
+                </div>
+            </div>
+
+            <!-- RIGHT CONTENT  -->
+            <div class="right">
+                <div class="textbox">
+                    <p class="tag">OUR STORY</p>
+                    <br>
+                    <h1>A Family Tradition of <br> Excellence</h1>
+                    <br>
+                    <p class="desc1">For nearly four decades, La Tavola has been bringing the authentic flavors of Italy
+                        <br> to our
+                        community.
+                        Every dish tells a story of tradition, passion, and the finest <br> ingredients sourced from
+                        local
+                        farms and Italian importers.
+                    </p>
+                    <br>
+                    <p class="desc2">Founded by the Rossi family in 1985, our restaurant continues to honor the recipes
+                        passed <br>down
+                        through generations while embracing modern culinary techniques.</p>
+                    <br>
+                    <div class="line"></div>
+                </div>
+
+                <div class="stats">
+
+                    <div class="stat">
+                        <h2>40+</h2>
+                        <p>Years of Excellence</p>
+                    </div>
+
+                    <div class="stat">
+                        <h2>50K+</h2>
+                        <p>Happy Guests</p>
+                    </div>
+
+                    <div class="stat">
+                        <h2>4.9</h2>
+                        <p>Star Rating</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+        <!-- content ends  -->
+
+        <!-- third section starts  -->
+        <section class="menu" id="Menu">
+            <div class="menutext">
+                <p class="heading">OUR MENU</p>
+                <h1>Chef's Selections</h1>
+                <p class="desc">Discover our most beloved dishes, crafted with the finest ingredients and time-honored
+                    <br> recipes.
+                </p>
+            </div>
+
+            <div class="menucard">
+                <div class="card1">
+                    <div class="cardimg">
+                        <img src="./assets/flavor-colorlib.pages.dev/10003.jpeg" alt="">
+                    </div>
+                    <div class="cardtext">
+                        <div class="cardtext_1">
+                            <h3 class="item">Burrata</h3>
+                            <h3 class="pricetag">$18</h3>
+                        </div>
+                        <p>Creamy burrata with prosciutto di Parma,<br> arugula, and aged balsamic</p>
+                    </div>
+                </div>
+                <div class="card2">
+                    <div class="cardimg">
+                        <img src="./assets/flavor-colorlib.pages.dev/10003.jpeg" alt="">
+                    </div>
+                    <div class="cardtext">
+                        <div class="cardtext_1">
+                            <h3 class="item">Spaghetti alla Carbonara</h3>
+                            <h3 class="pricetag">$24</h3>
+                        </div>
+                        <p>Classic Roman pasta with guanciale, egg <br>yolk, Pecorino Romano, and black pepper</p>
+                    </div>
+                </div>
+                <div class="card3">
+                    <div class="cardimg">
+                        <img src="./assets/flavor-colorlib.pages.dev/10004.jpeg" alt="">
+                    </div>
+                    <div class="cardtext">
+                        <div class="cardtext_1">
+                            <h3 class="item">Branzino al Forno</h3>
+                            <h3 class="pricetag">$38</h3>
+                        </div>
+                        <p>Whole roasted Mediterranean sea bass with <br> herbs, lemon, and olive oil</p>
+                    </div>
+                </div>
+                <div class="card4">
+                    <div class="cardimg">
+                        <img src="./assets/flavor-colorlib.pages.dev/10004.jpeg" alt="">
+                    </div>
+                    <div class="cardtext">
+                        <div class="cardtext_1">
+                            <h3 class="item">Tiramisu</h3>
+                            <h3 class="pricetag">$12</h3>
+                        </div>
+                        <p>Classic layered dessert with espresso- <br>soaked ladyfingers and mascarpone cream</p>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+        <!-- third section ends  -->
+
+        <!-- fourth section starts  -->
+        <section class="reviews">
+            <div class="reviewtext">
+                <p>WHAT OUR GUESTS SAY</p>
+                <h1>Reviews & Testimonials</h1>
+            </div>
+            <div class="reviewbox">
+                <div class="reviewbox1">
+                    <div class="stars">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+
+                    <div class="review">
+                        "The best Italian food I've had outside of Italy. The <br>carbonara is absolutely authentic and
+                        the
+                        service is <br> impeccable."
+                    </div>
+
+                    <div class="user">
+                        <div class="avatar">S</div>
+                        <div class="user-info">
+                            <h4>Sarah M.</h4>
+                            <p>Yelp • January 2025</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="reviewbox2">
+                    <div class="stars">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+
+
+                    <div class="review">
+                        "We celebrated our anniversary here and it was <br> perfect. The ambiance, the food, the wine
+                        selection <br>- everything exceeded our expectations."
+                    </div>
+
+                    <div class="user">
+                        <div class="avatar">M</div>
+                        <div class="user-info">
+                            <h4>Michael R.</h4>
+                            <p>Google • December 2024</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="reviewbox3">
+                    <div class="stars">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+
+
+                    <div class="review">
+                        "La Tavola has become our go-to spot for special occasions. The burrata appetizer is a must-try,
+                        and the tiramisu is heavenly."
+                    </div>
+
+                    <div class="user">
+                        <div class="avatar">J</div>
+                        <div class="user-info">
+                            <h4>Jennifer L.</h4>
+                            <p>TripAdvisor • November 2024</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- fourth section ends  -->
+
+        <!-- fifth section starts  -->
+        <section class="reservation" id="contact">
+            <div class="reservetext">
+                <p class="book">BOOK A TABLE</p>
+                <h1>Make a Reservation</h1>
+                <P class="bookdesc">Join us for an unforgettable dining experience. Reserve your table today and let
+                    <br>us take care of the rest.
+                </P>
+                <P class="call">Or call us directly</P>
+                <i class="fa-solid fa-phone"> <span class="contact">
+                        <h4>( 555 ) 123-4567 </h4>
+                    </span></i>
+            </div>
+            <div class="reserveform">
+                <div class="formbox">
+                    <div class="formbox1">
+                        <div class="group1">
+                            <div class="form-group">
+                                <label>Name</label>
+                                <input type="text" placeholder="Your name">
+                            </div>
+                            <br>
+
+                            <div class="form-group">
+                                <label>Date</label>
+                                <input type="date">
+                            </div>
+                            <br>
+
+                            <div class="form-group">
+                                <label>Number of Guests</label>
+                                <input type="number" placeholder="Select guests">
+                            </div>
+                        </div>
+
+                        <div class="group2">
+
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" placeholder="your@email.com">
+                            </div>
+                            <br>
+
+                            <div class="form-group">
+                                <label>Time</label>
+                                <input type="time">
+                            </div>
+                            <br>
+
+                            <div class="form-group">
+                                <label>Phone</label>
+                                <input type="tel" placeholder="(555) 123-4567">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="formbox2">
+
+                        <div class="form-group full-width">
+                            <label>Special Requests</label>
+                            <textarea
+                                placeholder="Dietary restrictions, celebrations, seating preferences..."></textarea>
+                        </div>
+                        <br>
+
+                        <div class="form-group full-width">
+                            <button class="btn">Request Reservation</button>
+                        </div>
+
+                        
+
+                        <div class="note">
+                            <p>We'll confirm your reservation via email within 2 hours.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- fifth section ends  -->
+
+        <!-- sixth section starts -->
+        <section class="glimpse" id="gallery">
+            <div class="glimpse1">
+                <p>GALLERY</p>
+                <h1>A Glimpse of La Tavola</h1>
+            </div>
+            <div class="glimpse2">
+                <div class="glimpsebox">
+                    <img src="./assets/flavor-colorlib.pages.dev/10006.jpeg" alt="">
+                </div>
+                <div class="glimpsebox">
+                    <img src="./assets/flavor-colorlib.pages.dev/10007.jpeg" alt="">
+                </div>
+                <div class="glimpsebox">
+                    <img src="./assets/flavor-colorlib.pages.dev/10008.jpeg" alt="">
+                </div>
+                <div class="glimpsebox">
+                    <img src="./assets/flavor-colorlib.pages.dev/10009.jpeg" alt="">
+                </div>
+            </div>
+        </section>
+        <!-- sixth section ends  -->
+
+        <!-- footer section  starts  -->
+        <footer class="footer">
+            <div class="footerbox_up">
+                <div class="footerbox1">
+                    <div class="footerimg">
+                        <img src="./assets/flavor-colorlib.pages.dev/10010.svg" alt="">
+                    </div>
+                    <div class="foottext">
+                        <h4>Authentic Italian Cuisine</h4>
+
+                        <div class="foot_info">
+                            <div class="foottext_1">
+                                <i class="fa-solid fa-phone"></i>
+                                <span>(555) 123-4567</span>
+                            </div>
+                            <div class="foottext_1">
+                                <i class="fa-regular fa-envelope"></i>
+                                <span>reservations@latavola.com</span>
+                            </div>
+                            <div class="foottext_1">
+                                <i class="fa-solid fa-location-dot"></i>
+                                <span>123 Main Street <br>San Francisco, CA 94102</span>
+                            </div>
+                        </div>
+
+                        <div class="socialicon">
+                            <a href=""><i class="fa-brands fa-instagram"></i></a>
+                            <a href=""><i class="fa-brands fa-facebook"></i></a>
+                            <a href=""><i class="fa-solid fa-house"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="footerbox2">
+                    <h5>QUICK LINKS</h5>
+                    <ul>
+                        <li>Home</li>
+                        <li>Menu</li>
+                        <li>About</li>
+                        <li>Gallery</li>
+                        <li>Contact</li>
+                    </ul>
+                </div>
+                <div class="footerbox3">
+                    <h5>HOURS</h5>
+                    <ul>
+                        <li>Monday</li>
+                        <li>Tuesday</li>
+                        <li>Wednesday</li>
+                        <li>Thursday</li>
+                        <li>Friday</li>
+                        <li>Saturday</li>
+                        <li>Sunday</li>
+                    </ul>
+                </div>
+                <div class="timing-card">
+
+                    <div class="status">Closed</div>
+
+                    <div class="time-list">
+                        <div class="time-item">5:00 PM - 10:00 PM</div>
+                        <div class="time-item">5:00 PM - 10:00 PM</div>
+                        <div class="time-item">5:00 PM - 10:00 PM</div>
+                        <div class="time-item">5:00 PM - 11:00 PM</div>
+                        <div class="time-item">12:00 PM - 11:00 PM</div>
+                        <div class="time-item">12:00 PM - 9:00 PM</div>
+                    </div>
+
+                </div>
+                <div class="newsletter">
+                    <h3>NEWSLETTER</h3>
+                    <h4>Subscribe for special offers and seasonal <br>menu updates.</h4>
+
+                    <form action="">
+                        <label for="Your email"></label>
+                        <input type="email" placeholder="Your email">
+                        <button>Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footerbox_down">
+                <div class="footerleft">
+                    <p>© 2026 La Tavola. All rights reserved.</p>
+                </div>
+                <div class="footerright">
+                    <a href="">Privacy Policy</a>
+                    <a href="">Terms of Service</a>
+                </div>
+
+            </div>
+
+        </footer>
+        <!-- footer section ends  -->
+    </main>
+
+</body>
+
+</html>
